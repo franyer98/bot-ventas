@@ -19,7 +19,16 @@ import makeWASocket, {
 
 // ===== CONFIGURACIÓN =====
 const PRUEBA = process.argv.includes('--prueba'); // npm run prueba
-const LIMITE_DIARIO = PRUEBA ? 99 : 6;            // mensajes por día
+const hoy = () => new Date().toLocaleDateString('en-CA'); // AAAA-MM-DD hora local
+// Calentamiento del número: empieza en 6 mensajes/día y sube 1 cada semana hasta 10.
+// WhatsApp tolera más volumen en un número que lleva tiempo enviando sin reportes.
+const INICIO_ENVIOS = '2026-11-29';
+const LIMITE_BASE = 6, LIMITE_MAX = 10;
+function limiteDiario() {
+  if (PRUEBA) return 99;
+  const semanas = Math.floor((new Date(hoy() + 'T12:00:00') - new Date(INICIO_ENVIOS + 'T12:00:00')) / (7 * 864e5));
+  return Math.min(LIMITE_MAX, LIMITE_BASE + Math.max(0, semanas));
+}
 const PAUSA_MIN_MIN = PRUEBA ? 0.2 : 4;           // pausa mínima entre mensajes (minutos)
 const PAUSA_MAX_MIN = PRUEBA ? 0.5 : 10;          // pausa máxima entre mensajes (minutos)
 const HORA_INICIO = PRUEBA ? 0 : 8;               // solo envía entre 8 a. m.
@@ -47,7 +56,6 @@ const DIR_SESION = path.join(DIR, '.sesion');
 const leer = (f, def) => { try { return JSON.parse(fs.readFileSync(f, 'utf8')); } catch { return def; } };
 const guardar = (f, data) => fs.writeFileSync(f, JSON.stringify(data, null, 2));
 const esperar = (ms) => new Promise((r) => setTimeout(r, ms));
-const hoy = () => new Date().toLocaleDateString('en-CA'); // AAAA-MM-DD hora local
 const out = (t = '') => process.stdout.write(t + '\n');
 const log = (...a) => out(`[${new Date().toLocaleTimeString()}] ` + a.join(' '));
 // Silencia los registros internos del cifrado de WhatsApp (líneas de Buffer, rootKey, etc.)
@@ -194,6 +202,7 @@ async function cicloEnvio() {
     }
 
     const vals = Object.values(enviados);
+    const LIMITE_DIARIO = limiteDiario();
     const enviadosHoy = vals.filter((e) => e.fecha === hoy() && e.estado === 'enviado').length
       + vals.filter((e) => e.seguimiento === hoy()).length;
     const hora = new Date().getHours();
