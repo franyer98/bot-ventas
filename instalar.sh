@@ -24,7 +24,7 @@ chmod +x ~/.termux/boot/bot-ventas.sh
 sed -i '/alias bot=/d;/alias respuestas=/d' ~/.bashrc 2>/dev/null
 cat >> ~/.bashrc <<'A'
 alias bot='cd ~/bot-ventas && ./iniciar.sh'
-alias respuestas='cat ~/bot-ventas/respuestas.json 2>/dev/null || echo "Aún no hay respuestas"'
+alias respuestas='node ~/bot-ventas/ver-respuestas.js'
 A
 echo "✅ Listo. Arrancando el bot..."
 ./iniciar.sh

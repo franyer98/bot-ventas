@@ -24,6 +24,7 @@ const PAUSA_MIN_MIN = PRUEBA ? 0.2 : 4;           // pausa mínima entre mensaje
 const PAUSA_MAX_MIN = PRUEBA ? 0.5 : 10;          // pausa máxima entre mensajes (minutos)
 const HORA_INICIO = PRUEBA ? 0 : 8;               // solo envía entre 8 a. m.
 const HORA_FIN = PRUEBA ? 24 : 18;                // y 6 p. m. (hora del celular)
+const DIAS_ENVIO = PRUEBA ? [0,1,2,3,4,5,6] : [1,2,3,4,5,6]; // lunes a sábado (domingo los negocios están cerrados)
 
 const REINICIO_HORAS = 6;                         // se reinicia para buscar actualizaciones en GitHub
 
@@ -46,7 +47,10 @@ const leer = (f, def) => { try { return JSON.parse(fs.readFileSync(f, 'utf8')); 
 const guardar = (f, data) => fs.writeFileSync(f, JSON.stringify(data, null, 2));
 const esperar = (ms) => new Promise((r) => setTimeout(r, ms));
 const hoy = () => new Date().toLocaleDateString('en-CA'); // AAAA-MM-DD hora local
-const log = (...a) => console.log(`[${new Date().toLocaleTimeString()}]`, ...a);
+const out = (t = '') => process.stdout.write(t + '\n');
+const log = (...a) => out(`[${new Date().toLocaleTimeString()}] ` + a.join(' '));
+// Silencia los registros internos del cifrado de WhatsApp (líneas de Buffer, rootKey, etc.)
+console.log = console.info = console.warn = console.debug = () => {};
 const preguntar = (q) => new Promise((res) => {
   const rl = readline.createInterface({ input: process.stdin, output: process.stdout });
   rl.question(q, (r) => { rl.close(); res(r.trim()); });
@@ -65,7 +69,7 @@ async function obtenerNumero() {
   try { n = fs.readFileSync(F_NUMERO, 'utf8').trim(); } catch {}
   while (!/^57\d{10}$/.test(n)) {
     n = (await preguntar('Escribe TU número de WhatsApp con 57 adelante (ej. 573001234567): ')).replace(/\D/g, '');
-    if (!/^57\d{10}$/.test(n)) console.log('Número no válido. Debe ser 57 + 10 dígitos.');
+    if (!/^57\d{10}$/.test(n)) out('Número no válido. Debe ser 57 + 10 dígitos.');
   }
   fs.writeFileSync(F_NUMERO, n);
   return n;
@@ -93,12 +97,12 @@ async function conectar() {
       codigoPedido = true;
       try {
         const codigo = await sock.requestPairingCode(numero);
-        console.log('\n========================================');
-        console.log(`  CÓDIGO DE VINCULACIÓN:  ${codigo}`);
-        console.log('========================================');
-        console.log('En WhatsApp: ⋮ > Dispositivos vinculados > Vincular dispositivo >');
-        console.log('"Vincular con el número de teléfono" y escribe ese código.');
-        console.log('Tienes unos 2 minutos.\n');
+        out('\n========================================');
+        out(`  CÓDIGO DE VINCULACIÓN:  ${codigo}`);
+        out('========================================');
+        out('En WhatsApp: ⋮ > Dispositivos vinculados > Vincular dispositivo >');
+        out('"Vincular con el número de teléfono" y escribe ese código.');
+        out('Tienes unos 2 minutos.\n');
       } catch (e) {
         log('❌ No se pudo pedir el código:', e.message, '— reintentando...');
         codigoPedido = false;
@@ -136,10 +140,12 @@ async function conectar() {
       const numero = candidatos.find((n) => enviados[n]);
       if (!numero) continue; // solo guarda respuestas de lavaderos contactados
       const quien = enviados[numero].nombre;
+      const auto = /horario de atenci|no estamos disponibles|en unos momentos|gracias por (escribir|comunicarte|contactar)|te responderemos|pronto te (atenderemos|responderemos)|mensaje autom/i.test(texto);
       const respuestas = leer(F_RESPUESTAS, []);
-      respuestas.push({ fecha: new Date().toISOString(), lavadero: quien, numero, texto });
+      respuestas.push({ fecha: new Date().toISOString(), negocio: quien, numero, automatica: auto, texto });
       guardar(F_RESPUESTAS, respuestas);
-      log(`📩 RESPUESTA de ${quien}: ${texto}`);
+      if (auto) log(`🤖 Respuesta automática de ${quien} (no es una persona)`);
+      else log(`📩🔥 RESPUESTA REAL de ${quien}: ${texto}`);
     }
   });
 }
@@ -158,8 +164,9 @@ async function cicloEnvio() {
 
     const enviadosHoy = Object.values(enviados).filter((e) => e.fecha === hoy() && e.estado === 'enviado').length;
     const hora = new Date().getHours();
-    if (enviadosHoy >= LIMITE_DIARIO || hora < HORA_INICIO || hora >= HORA_FIN) {
-      log(`⏸  Fuera de horario o límite diario alcanzado (${enviadosHoy}/${LIMITE_DIARIO}). Reviso en 30 min.`);
+    const diaOk = DIAS_ENVIO.includes(new Date().getDay());
+    if (!diaOk || enviadosHoy >= LIMITE_DIARIO || hora < HORA_INICIO || hora >= HORA_FIN) {
+      log(diaOk ? `⏸  Fuera de horario o límite diario alcanzado (${enviadosHoy}/${LIMITE_DIARIO}). Reviso en 30 min.` : '⏸  Hoy es domingo, no envío. Reviso en 30 min.');
       await esperar(30 * 60 * 1000);
       continue;
     }

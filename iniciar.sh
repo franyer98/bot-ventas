@@ -2,6 +2,9 @@
 # Mantiene el bot encendido y actualizado: antes de cada arranque descarga los cambios de GitHub
 cd "$(dirname "$0")"
 termux-wake-lock 2>/dev/null
+# Mantiene los atajos al día
+sed -i '/alias respuestas=/d' ~/.bashrc 2>/dev/null
+echo "alias respuestas='node ~/bot-ventas/ver-respuestas.js'" >> ~/.bashrc
 while true; do
   if git pull --ff-only -q 2>/dev/null; then
     echo "⬇️  Bot actualizado ($(git log -1 --format=%cd --date=format:'%d/%m %H:%M'))"
