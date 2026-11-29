@@ -26,6 +26,7 @@ const HORA_INICIO = PRUEBA ? 0 : 8;               // solo envía entre 8 a. m.
 const HORA_FIN = PRUEBA ? 24 : 18;                // y 6 p. m. (hora del celular)
 const DIAS_ENVIO = PRUEBA ? [0,1,2,3,4,5,6] : [1,2,3,4,5,6]; // lunes a sábado (domingo los negocios están cerrados)
 
+const DIAS_SEGUIMIENTO = PRUEBA ? 0 : 3;            // días hábiles sin respuesta real antes del seguimiento
 const REINICIO_HORAS = 6;                         // se reinicia para buscar actualizaciones en GitHub
 
 // El mensaje de cada tipo de negocio está en campanas/<tipo>.txt  ({nombre} se reemplaza)
@@ -58,6 +59,9 @@ const preguntar = (q) => new Promise((res) => {
 
 process.on('unhandledRejection', (e) => log('⚠️  Error no controlado:', e?.message || e));
 if (PRUEBA) log('🧪 MODO PRUEBA: usa contactos-prueba.json y pausas cortas');
+
+// Respuestas automáticas típicas de WhatsApp Business (no son una persona)
+const RE_AUTO = /horario de atenci|no estamos disponibles|en unos momentos|gracias por (escribir|comunicarte|contactar)|te responderemos|pronto te (atenderemos|responderemos)|mensaje autom/i;
 
 let sock = null;
 let enviando = false;
@@ -140,7 +144,7 @@ async function conectar() {
       const numero = candidatos.find((n) => enviados[n]);
       if (!numero) continue; // solo guarda respuestas de lavaderos contactados
       const quien = enviados[numero].nombre;
-      const auto = /horario de atenci|no estamos disponibles|en unos momentos|gracias por (escribir|comunicarte|contactar)|te responderemos|pronto te (atenderemos|responderemos)|mensaje autom/i.test(texto);
+      const auto = RE_AUTO.test(texto);
       const respuestas = leer(F_RESPUESTAS, []);
       respuestas.push({ fecha: new Date().toISOString(), negocio: quien, numero, automatica: auto, texto });
       guardar(F_RESPUESTAS, respuestas);
@@ -150,19 +154,47 @@ async function conectar() {
   });
 }
 
+// Días hábiles (lunes a sábado) entre una fecha AAAA-MM-DD y hoy
+function diasHabilesDesde(fecha) {
+  const d = new Date(fecha + 'T12:00:00'); const fin = new Date(hoy() + 'T12:00:00');
+  let n = 0;
+  while (d < fin) { d.setDate(d.getDate() + 1); if (d.getDay() !== 0) n++; }
+  return n;
+}
+
+// Seguimiento: archivo campanas/<tipo>-seguimiento.txt (+ video opcional campanas/<tipo>.mp4)
+function seguimientoDe(tipo) {
+  const f = path.join(DIR, 'campanas', `${tipo}-seguimiento.txt`);
+  if (!fs.existsSync(f)) return null;
+  const v = path.join(DIR, 'campanas', `${tipo}.mp4`);
+  return { texto: fs.readFileSync(f, 'utf8').trim(), video: fs.existsSync(v) ? v : null };
+}
+
 async function cicloEnvio() {
   while (true) {
     const contactos = leer(F_CONTACTOS, []);
     const enviados = leer(F_ENVIADOS, {});
+    const respuestas = leer(F_RESPUESTAS, []);
+    const respondieron = new Set(respuestas.filter((x) => !(x.automatica ?? RE_AUTO.test(x.texto || ''))).map((x) => x.numero));
+
+    // 1) Seguimientos pendientes: sin respuesta real tras DIAS_SEGUIMIENTO días hábiles
+    const seguimientos = contactos.filter((c) => {
+      const e = enviados[c.telefono];
+      return e?.estado === 'enviado' && !e.seguimiento && !respondieron.has(c.telefono)
+        && diasHabilesDesde(e.fecha) >= DIAS_SEGUIMIENTO && seguimientoDe(c.tipo || 'lavadero');
+    });
     const pendientes = contactos.filter((c) => !enviados[c.telefono]);
-    if (pendientes.length === 0) {
-      log('🎉 Ya se escribió a todos. Sigo encendido guardando respuestas; reviso contactos nuevos cada 30 min.');
-      if (PRUEBA) { log('🧪 Responde desde el número de prueba y verás la respuesta aquí. Para repetir, borra enviados-prueba.json'); return; }
+
+    if (pendientes.length === 0 && seguimientos.length === 0) {
+      if (PRUEBA) { log('🧪 Prueba terminada. Responde desde el número de prueba y verás la respuesta aquí. Para repetir, borra enviados-prueba.json'); return; }
+      log('🎉 Nada pendiente. Sigo encendido guardando respuestas; reviso cada 30 min.');
       await esperar(30 * 60 * 1000);
       continue;
     }
 
-    const enviadosHoy = Object.values(enviados).filter((e) => e.fecha === hoy() && e.estado === 'enviado').length;
+    const vals = Object.values(enviados);
+    const enviadosHoy = vals.filter((e) => e.fecha === hoy() && e.estado === 'enviado').length
+      + vals.filter((e) => e.seguimiento === hoy()).length;
     const hora = new Date().getHours();
     const diaOk = DIAS_ENVIO.includes(new Date().getDay());
     if (!diaOk || enviadosHoy >= LIMITE_DIARIO || hora < HORA_INICIO || hora >= HORA_FIN) {
@@ -171,19 +203,31 @@ async function cicloEnvio() {
       continue;
     }
 
-    const c = pendientes[0];
+    const esSeguimiento = seguimientos.length > 0;   // los seguimientos van primero
+    const c = esSeguimiento ? seguimientos[0] : pendientes[0];
+    const tipo = c.tipo || 'lavadero';
     try {
       const [r] = (await sock.onWhatsApp(c.telefono)) || [];
       if (!r?.exists) {
-        enviados[c.telefono] = { nombre: c.nombre, fecha: hoy(), estado: 'sin WhatsApp' };
+        enviados[c.telefono] = { ...(enviados[c.telefono] || {}), nombre: c.nombre, fecha: enviados[c.telefono]?.fecha || hoy(), estado: 'sin WhatsApp' };
         guardar(F_ENVIADOS, enviados);
         log(`⚠️  ${c.nombre} (${c.telefono}) no tiene WhatsApp. Saltado.`);
         continue;
       }
-      await sock.sendMessage(r.jid, { text: MENSAJE(c) });
-      enviados[c.telefono] = { nombre: c.nombre, ciudad: c.ciudad, tipo: c.tipo, fecha: hoy(), estado: 'enviado' };
-      guardar(F_ENVIADOS, enviados);
-      log(`✉️  Enviado a ${c.nombre} (${c.ciudad}, ${c.tipo || 'lavadero'}) — ${enviadosHoy + 1}/${LIMITE_DIARIO} hoy`);
+      if (esSeguimiento) {
+        const sg = seguimientoDe(tipo);
+        const texto = sg.texto.replaceAll('{nombre}', c.nombre);
+        if (sg.video) await sock.sendMessage(r.jid, { video: fs.readFileSync(sg.video), mimetype: 'video/mp4', caption: texto });
+        else await sock.sendMessage(r.jid, { text: texto });
+        enviados[c.telefono].seguimiento = hoy();
+        guardar(F_ENVIADOS, enviados);
+        log(`🔁 Seguimiento${sg.video ? ' con video' : ''} a ${c.nombre} (${c.ciudad}, ${tipo}) — ${enviadosHoy + 1}/${LIMITE_DIARIO} hoy`);
+      } else {
+        await sock.sendMessage(r.jid, { text: MENSAJE(c) });
+        enviados[c.telefono] = { nombre: c.nombre, ciudad: c.ciudad, tipo, fecha: hoy(), estado: 'enviado' };
+        guardar(F_ENVIADOS, enviados);
+        log(`✉️  Enviado a ${c.nombre} (${c.ciudad}, ${tipo}) — ${enviadosHoy + 1}/${LIMITE_DIARIO} hoy`);
+      }
     } catch (e) {
       log(`❌ Error con ${c.nombre}: ${e.message}. Reintento en 5 min.`);
       await esperar(5 * 60 * 1000);
