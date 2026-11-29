@@ -166,8 +166,9 @@ function diasHabilesDesde(fecha) {
 function seguimientoDe(tipo) {
   const f = path.join(DIR, 'campanas', `${tipo}-seguimiento.txt`);
   if (!fs.existsSync(f)) return null;
-  const v = path.join(DIR, 'campanas', `${tipo}.mp4`);
-  return { texto: fs.readFileSync(f, 'utf8').trim(), video: fs.existsSync(v) ? v : null };
+  // Video: campanas/<tipo>.mp4 o, si no existe, el del rubro base (ej. lavadero-nacional -> lavadero.mp4)
+  const v = [`${tipo}.mp4`, `${tipo.split('-')[0]}.mp4`].map((n) => path.join(DIR, 'campanas', n)).find((p) => fs.existsSync(p));
+  return { texto: fs.readFileSync(f, 'utf8').trim(), video: v || null };
 }
 
 async function cicloEnvio() {

@@ -1,0 +1,9 @@
+Hola, buenas. ¿Hablo con {nombre}?
+
+Soy Franyer, ingeniero de sistemas y dueño de un lavadero en el Meta. Desarrollé una app para controlar la caja desde el celular: cada carro que entra, cuánto se cobró, el pago a los lavadores y el cierre del día.
+
+Lo bueno es que si usted no está en el negocio, igual ve en tiempo real cuánta plata entró.
+
+Le ofrezco un mes gratis y se la dejo configurada por videollamada en 15 minutos, con sus precios y sus trabajadores. ¿Le muestro un video de un minuto de cómo funciona?
+
+Si no le interesa, me dice y no le vuelvo a escribir.

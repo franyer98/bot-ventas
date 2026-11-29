@@ -190,5 +190,215 @@
     "ciudad": "Aguazul",
     "telefono": "573214497203",
     "tipo": "lavadero"
+  },
+  {
+    "nombre": "Lavandería bogota",
+    "ciudad": "Bogotá",
+    "telefono": "573123328622",
+    "tipo": "lavanderia-nacional"
+  },
+  {
+    "nombre": "Autolavado Premium Bogotá",
+    "ciudad": "Bogotá",
+    "telefono": "573138636804",
+    "tipo": "lavadero-nacional"
+  },
+  {
+    "nombre": "Lavanderia LavaSpace Chapinero AutoServicio",
+    "ciudad": "Bogotá",
+    "telefono": "573202105800",
+    "tipo": "lavanderia-nacional"
+  },
+  {
+    "nombre": "CAR WASH 170",
+    "ciudad": "Bogotá",
+    "telefono": "573147871772",
+    "tipo": "lavadero-nacional"
+  },
+  {
+    "nombre": "Lavandería Clean Is Good",
+    "ciudad": "Bogotá",
+    "telefono": "573214089610",
+    "tipo": "lavanderia-nacional"
+  },
+  {
+    "nombre": "Innova car wash",
+    "ciudad": "Bogotá",
+    "telefono": "573223605809",
+    "tipo": "lavadero-nacional"
+  },
+  {
+    "nombre": "lavandry lavandería tipo americano",
+    "ciudad": "Bogotá",
+    "telefono": "573227160060",
+    "tipo": "lavanderia-nacional"
+  },
+  {
+    "nombre": "Pulito Carwash Estadio",
+    "ciudad": "Medellín",
+    "telefono": "573505057991",
+    "tipo": "lavadero-nacional"
+  },
+  {
+    "nombre": "LAVANDERÍA Y AUTOSERVICIO ZONA DE ROPAS",
+    "ciudad": "Bogotá",
+    "telefono": "573192020394",
+    "tipo": "lavanderia-nacional"
+  },
+  {
+    "nombre": "Patos al Agua Carwash Conquistadores",
+    "ciudad": "Medellín",
+    "telefono": "573028305158",
+    "tipo": "lavadero-nacional"
+  },
+  {
+    "nombre": "Laundry Cafe Laureles",
+    "ciudad": "Medellín",
+    "telefono": "573057698391",
+    "tipo": "lavanderia-nacional"
+  },
+  {
+    "nombre": "MR WASH",
+    "ciudad": "Medellín",
+    "telefono": "573007071091",
+    "tipo": "lavadero-nacional"
+  },
+  {
+    "nombre": "Lavandería Express Poblado",
+    "ciudad": "Medellín",
+    "telefono": "573043892489",
+    "tipo": "lavanderia-nacional"
+  },
+  {
+    "nombre": "AQUA CAR SERVICES",
+    "ciudad": "Medellín",
+    "telefono": "573043459471",
+    "tipo": "lavadero-nacional"
+  },
+  {
+    "nombre": "Lavanderia autoservicio Oasis Blue Medellin",
+    "ciudad": "Medellín",
+    "telefono": "573024399970",
+    "tipo": "lavanderia-nacional"
+  },
+  {
+    "nombre": "FULL WASH SEDE BELÉN",
+    "ciudad": "Medellín",
+    "telefono": "573203075275",
+    "tipo": "lavadero-nacional"
+  },
+  {
+    "nombre": "LAUNDRY 24 HOURS",
+    "ciudad": "Medellín",
+    "telefono": "573138573193",
+    "tipo": "lavanderia-nacional"
+  },
+  {
+    "nombre": "King Car Wash",
+    "ciudad": "Cali",
+    "telefono": "573016815078",
+    "tipo": "lavadero-nacional"
+  },
+  {
+    "nombre": "Sastrería y Lavandería Bello Arte Oviedo",
+    "ciudad": "Medellín",
+    "telefono": "573043457658",
+    "tipo": "lavanderia-nacional"
+  },
+  {
+    "nombre": "Pacific Wash",
+    "ciudad": "Cali",
+    "telefono": "573243444326",
+    "tipo": "lavadero-nacional"
+  },
+  {
+    "nombre": "WashBox Centenario",
+    "ciudad": "Cali",
+    "telefono": "573151261418",
+    "tipo": "lavanderia-nacional"
+  },
+  {
+    "nombre": "La Isla Spa Automotriz",
+    "ciudad": "Bucaramanga",
+    "telefono": "573229511807",
+    "tipo": "lavadero-nacional"
+  },
+  {
+    "nombre": "MIXTO by. Laundry House",
+    "ciudad": "Cali",
+    "telefono": "573155133229",
+    "tipo": "lavanderia-nacional"
+  },
+  {
+    "nombre": "Autolavado El Rápido",
+    "ciudad": "Bucaramanga",
+    "telefono": "573167256599",
+    "tipo": "lavadero-nacional"
+  },
+  {
+    "nombre": "Lavanderia Lava Go autoservicio Cali",
+    "ciudad": "Cali",
+    "telefono": "573226193092",
+    "tipo": "lavanderia-nacional"
+  },
+  {
+    "nombre": "Lavadero Mr Splash",
+    "ciudad": "Bucaramanga",
+    "telefono": "573155550382",
+    "tipo": "lavadero-nacional"
+  },
+  {
+    "nombre": "LAVANDERIA LAS MARGARITAS",
+    "ciudad": "Cali",
+    "telefono": "573183234204",
+    "tipo": "lavanderia-nacional"
+  },
+  {
+    "nombre": "Lavaseco serviexpress",
+    "ciudad": "Bucaramanga",
+    "telefono": "573015967442",
+    "tipo": "lavadero-nacional"
+  },
+  {
+    "nombre": "Lavandería Aroma",
+    "ciudad": "Bucaramanga",
+    "telefono": "573123026111",
+    "tipo": "lavanderia-nacional"
+  },
+  {
+    "nombre": "Car Wash 47",
+    "ciudad": "Barranquilla",
+    "telefono": "573124598334",
+    "tipo": "lavadero-nacional"
+  },
+  {
+    "nombre": "H2O Lavandería a Domicilio en Bucaramanga",
+    "ciudad": "Bucaramanga",
+    "telefono": "573176163133",
+    "tipo": "lavanderia-nacional"
+  },
+  {
+    "nombre": "Lubri Wash",
+    "ciudad": "Barranquilla",
+    "telefono": "573157429726",
+    "tipo": "lavadero-nacional"
+  },
+  {
+    "nombre": "Lavanderia Lavaseco Álvarez",
+    "ciudad": "Bucaramanga",
+    "telefono": "573504112190",
+    "tipo": "lavanderia-nacional"
+  },
+  {
+    "nombre": "LAVANDY Lavandería Autoservicio Barranquilla",
+    "ciudad": "Barranquilla",
+    "telefono": "573235180073",
+    "tipo": "lavanderia-nacional"
+  },
+  {
+    "nombre": "LAVANDRY",
+    "ciudad": "Barranquilla",
+    "telefono": "573203989657",
+    "tipo": "lavanderia-nacional"
   }
 ]
