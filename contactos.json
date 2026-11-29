@@ -1,0 +1,194 @@
+[
+  {
+    "nombre": "Serviteca Las Vallas",
+    "ciudad": "Villavicencio",
+    "telefono": "573213921695",
+    "tipo": "lavadero"
+  },
+  {
+    "nombre": "Lavandería Ecolavando",
+    "ciudad": "Villavicencio",
+    "telefono": "573222948829",
+    "tipo": "lavanderia"
+  },
+  {
+    "nombre": "Autolavado Cl. 21 Sur",
+    "ciudad": "Villavicencio",
+    "telefono": "573222175926",
+    "tipo": "lavadero"
+  },
+  {
+    "nombre": "Sr WOSH Villavicencio",
+    "ciudad": "Villavicencio",
+    "telefono": "573214753127",
+    "tipo": "lavanderia"
+  },
+  {
+    "nombre": "Lavadero Las Palmas",
+    "ciudad": "Villavicencio",
+    "telefono": "573105405011",
+    "tipo": "lavadero"
+  },
+  {
+    "nombre": "Sr WOSH Acacías",
+    "ciudad": "Acacías",
+    "telefono": "573042025795",
+    "tipo": "lavanderia"
+  },
+  {
+    "nombre": "Car Wash Villavicencio",
+    "ciudad": "Villavicencio",
+    "telefono": "573214017504",
+    "tipo": "lavadero"
+  },
+  {
+    "nombre": "Lavandería Mancer Matic",
+    "ciudad": "Acacías",
+    "telefono": "573224504929",
+    "tipo": "lavanderia"
+  },
+  {
+    "nombre": "Lavautos Los Reyes",
+    "ciudad": "Villavicencio",
+    "telefono": "573204145677",
+    "tipo": "lavadero"
+  },
+  {
+    "nombre": "Lavaseco Morichal",
+    "ciudad": "Acacías",
+    "telefono": "573208305454",
+    "tipo": "lavanderia"
+  },
+  {
+    "nombre": "Centro de Lavado La Victoria",
+    "ciudad": "Villavicencio",
+    "telefono": "573118743614",
+    "tipo": "lavadero"
+  },
+  {
+    "nombre": "Zona 24 Acacías",
+    "ciudad": "Acacías",
+    "telefono": "573103486803",
+    "tipo": "lavanderia"
+  },
+  {
+    "nombre": "Lava Autos Autocentro",
+    "ciudad": "Villavicencio",
+    "telefono": "573502624658",
+    "tipo": "lavadero"
+  },
+  {
+    "nombre": "LavatodoA&P Acacías",
+    "ciudad": "Acacías",
+    "telefono": "573208328616",
+    "tipo": "lavanderia"
+  },
+  {
+    "nombre": "Auto Lavado Popular",
+    "ciudad": "Puerto Gaitán",
+    "telefono": "573208217449",
+    "tipo": "lavadero"
+  },
+  {
+    "nombre": "Lavaplus Yopal",
+    "ciudad": "Yopal",
+    "telefono": "573214820104",
+    "tipo": "lavanderia"
+  },
+  {
+    "nombre": "El Oasis Yopal",
+    "ciudad": "Yopal",
+    "telefono": "573232342105",
+    "tipo": "lavadero"
+  },
+  {
+    "nombre": "Lavandería Olor a Llano",
+    "ciudad": "Puerto López",
+    "telefono": "573203034785",
+    "tipo": "lavanderia"
+  },
+  {
+    "nombre": "Autolavado Autoshell",
+    "ciudad": "Yopal",
+    "telefono": "573138497526",
+    "tipo": "lavadero"
+  },
+  {
+    "nombre": "Auto Lavado Auto Spa",
+    "ciudad": "Yopal",
+    "telefono": "573102127837",
+    "tipo": "lavadero"
+  },
+  {
+    "nombre": "Lavadero El Manatí",
+    "ciudad": "Yopal",
+    "telefono": "573208015272",
+    "tipo": "lavadero"
+  },
+  {
+    "nombre": "Imperio Llanero CarWash",
+    "ciudad": "Acacías",
+    "telefono": "573115311057",
+    "tipo": "lavadero"
+  },
+  {
+    "nombre": "Centro de Servicios Banderas",
+    "ciudad": "Acacías",
+    "telefono": "573203741790",
+    "tipo": "lavadero"
+  },
+  {
+    "nombre": "Car Wash La 15",
+    "ciudad": "Acacías",
+    "telefono": "573155572830",
+    "tipo": "lavadero"
+  },
+  {
+    "nombre": "Auto lavado Pinky",
+    "ciudad": "Acacías",
+    "telefono": "573125540243",
+    "tipo": "lavadero"
+  },
+  {
+    "nombre": "Autolavado El Canonero",
+    "ciudad": "Puerto López",
+    "telefono": "573235741255",
+    "tipo": "lavadero"
+  },
+  {
+    "nombre": "Autolavado la 13",
+    "ciudad": "Granada",
+    "telefono": "573124245056",
+    "tipo": "lavadero"
+  },
+  {
+    "nombre": "Lavautos del Oriente",
+    "ciudad": "Aguazul",
+    "telefono": "573114725290",
+    "tipo": "lavadero"
+  },
+  {
+    "nombre": "CarWash ParqueArte",
+    "ciudad": "Aguazul",
+    "telefono": "573222517730",
+    "tipo": "lavadero"
+  },
+  {
+    "nombre": "Multiservicios Llano Express",
+    "ciudad": "Aguazul",
+    "telefono": "573238230000",
+    "tipo": "lavadero"
+  },
+  {
+    "nombre": "Lavadero la Firma zp",
+    "ciudad": "Aguazul",
+    "telefono": "573133663567",
+    "tipo": "lavadero"
+  },
+  {
+    "nombre": "Lavacoches Aguazul",
+    "ciudad": "Aguazul",
+    "telefono": "573214497203",
+    "tipo": "lavadero"
+  }
+]

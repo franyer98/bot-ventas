@@ -1,0 +1,9 @@
+Hola, buenas. ¿Hablo con {nombre}?
+
+Soy Franyer, ingeniero de sistemas de Puerto Gaitán. Mi mamá tiene una lavandería y le desarrollé un sistema para llevar el control desde el celular: pedidos de cada cliente, cobros, turnos del personal y las planillas de servicio para hoteles y empresas.
+
+Ahora se lo estoy ofreciendo a otras lavanderías. Le doy un mes gratis y yo mismo se lo dejo configurado con sus precios.
+
+¿Le interesa que le cuente cómo funciona?
+
+Si no le interesa, me dice y no le vuelvo a escribir.

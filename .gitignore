@@ -1,0 +1,8 @@
+node_modules/
+package-lock.json
+.sesion/
+mi-numero.txt
+enviados*.json
+respuestas*.json
+registro.log
+.deps-hash

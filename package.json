@@ -1,0 +1,15 @@
+{
+  "name": "bot-ventas",
+  "version": "4.0.0",
+  "description": "Bot de prospección por WhatsApp para vender software a cualquier tipo de negocio (Termux)",
+  "type": "module",
+  "main": "bot.js",
+  "scripts": {
+    "start": "node bot.js",
+    "prueba": "node bot.js --prueba"
+  },
+  "dependencies": {
+    "baileys": "7.0.0-rc14",
+    "pino": "^9.5.0"
+  }
+}

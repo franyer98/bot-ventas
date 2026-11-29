@@ -1,0 +1,1 @@
+Hola {nombre}, este es un mensaje de prueba del bot de ventas de Franyer. Si te llegó, respóndeme cualquier cosa.
